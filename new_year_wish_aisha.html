@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Aisha! ✨</title>
+<style>
+:root{--pink:#ff8fbd;--purple:#9b7bff;--ink:#fff8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 20% 15%,#583b8e 0,transparent 34%),radial-gradient(circle at 80% 75%,#8b386f 0,transparent 35%),linear-gradient(135deg,#15112e,#28153e 55%,#351b4c);display:grid;place-items:center}
+.stars,.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;opacity:.7;animation:twinkle 2s infinite ease-in-out alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.card{position:relative;z-index:2;width:min(92vw,570px);padding:clamp(25px,6vw,48px);text-align:center;border:1px solid #ffffff38;border-radius:30px;background:#ffffff12;box-shadow:0 20px 80px #08001480;backdrop-filter:blur(14px);animation:floatin 1s ease both}
+@keyframes floatin{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.moon{font-size:45px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(8deg)}}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#ffc4df,#d9c8ff);background-clip:text;color:transparent}
+.name{color:#ffd0e5;text-shadow:0 0 22px #ff8fbd70}
+p{font-size:1.06rem;line-height:1.75;color:#f5eafa;margin:16px auto;max-width:440px}
+.sparkle{font-size:1.4rem;letter-spacing:9px;margin:12px 0 20px}
+button{border:0;border-radius:999px;padding:13px 21px;font-weight:700;font-size:1rem;color:#392044;background:linear-gradient(110deg,#ffd1e6,#d9caff);cursor:pointer;box-shadow:0 8px 25px #0003;transition:transform .2s}
+button:hover{transform:translateY(-2px) scale(1.03)}
+button:active{transform:scale(.98)}
+.note{font-size:.82rem;color:#dfcce9;margin-top:15px}
+#message{min-height:55px}
+.heart{display:inline-block;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.burst{position:absolute;left:50%;top:50%;font-size:20px;animation:burst 1.8s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(240deg) scale(.2);opacity:0}}
+footer{position:fixed;bottom:13px;font-size:.75rem;color:#d9c5e7a8;z-index:1}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="confetti" id="confetti"></div>
+<main class="card">
+  <div class="moon">🌙✨</div>
+  <div class="sparkle">✦ 🎀 ✦</div>
+  <h1>Happy New Year<br><span class="name">Aisha!</span></h1>
+  <p id="message">Naya saal tumhare liye dher saari khushiyan, cute moments aur amazing memories lekar aaye. Tumhari smile hamesha aise hi chamakti rahe! 💖</p>
+  <div style="font-size:2rem;margin:8px">🎆 🥳 🎊</div>
+  <button id="wish">Open your little surprise ✨</button>
+  <p class="note">A tiny New Year surprise, made just for you.</p>
+</main>
+<footer>Made with ✨ and good wishes</footer>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<85;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(1.4+Math.random()*2)+'s';stars.appendChild(s)}
+const btn=document.getElementById('wish');
+let playing=false,ctx, timers=[];
+function playTune(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
+  // Original, gentle little 8-note chime (not a commercial song).
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,783.99,1046.5];
+  notes.forEach((freq,i)=>{let t=ctx.currentTime+i*.27;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.26)});
+}
+btn.addEventListener('click',()=>{
+ document.getElementById('message').innerHTML='Aisha, may this year bring you new adventures, peaceful days, lots of laughter and dreams coming true. Keep shining and being wonderfully you! <span class="heart">💗</span><br><b>Wishing you the happiest 2027!</b>';
+ playTune();
+ for(let i=0;i<34;i++){let e=document.createElement('span');e.className='burst';e.textContent=['✨','💖','🎉','🌸','⭐'][i%5];e.style.setProperty('--x',(Math.random()*440-220)+'px');e.style.setProperty('--y',(Math.random()*400-200)+'px');document.querySelector('.card').appendChild(e);setTimeout(()=>e.remove(),1900)}
+ btn.textContent='A little sparkle for your year 💫';
+});
+</script>
+</body>
+</html>
